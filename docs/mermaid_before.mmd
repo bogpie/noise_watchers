@@ -1,0 +1,27 @@
+flowchart TD
+%% Client Side (darker blue)
+    User["User":::client]
+    App["App":::client]
+    ProgressCalc["Progress Calculation Logic":::client]
+
+%% Server Side (darker red)
+    Firestore["Firestore: Raw Data":::server]
+
+%% Flow
+    User --> App
+    App -->|Request Raw Data| Firestore
+    App -->|Request Recalculation| ProgressCalc
+    ProgressCalc -->|Response| App
+    %% In the before implementation, user progress was NOT saved
+    %% Progress was recalculated every time, no caching or persistence
+
+%% Highlight most time intensive flow arrows with linkStyle
+    %% Arrow indices: 0=User-->App, 1=App-->|Request Raw Data|Firestore, 2=App-->|Request Recalculation|ProgressCalc, 3=ProgressCalc-->|Response|App, ...
+    linkStyle 2 stroke:#ff5733,stroke-width:4px;
+    linkStyle 3 stroke:#ff5733,stroke-width:4px;
+
+%% Force white text in all nodes
+    style User fill:#0056b3,stroke:#222,stroke-width:2px,color:#fff;
+    style App fill:#0056b3,stroke:#222,stroke-width:2px,color:#fff;
+    style ProgressCalc fill:#0056b3,stroke:#222,stroke-width:2px,color:#fff;
+    style Firestore fill:#a71d2a,stroke:#222,stroke-width:2px,color:#fff;

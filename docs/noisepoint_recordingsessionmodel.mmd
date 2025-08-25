@@ -1,0 +1,24 @@
+%% Mermaid class diagram for GeoJSON Feature structure
+classDiagram
+    class GeoJSON_Feature {
+        +geometry: Geometry
+        +properties: Properties
+    }
+    class Geometry {
+        +String type
+        +List<double> coordinates
+    }
+    class Properties {
+        +int pk_track
+        +String time_ISO8601
+        +int time_epoch
+        +String time_gps_ISO8601
+        +int time_gps_epoch
+        +double noise_level
+        +double speed
+        +String? orientation
+        +double accuracy
+    }
+    GeoJSON_Feature --> Geometry : geometry
+    GeoJSON_Feature --> Properties : properties
+

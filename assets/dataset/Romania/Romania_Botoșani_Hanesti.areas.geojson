@@ -1,0 +1,5 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[26.9780361301298,47.906401613203],[26.9779194355513,47.9064467766836],[26.9778027409728,47.906401613203],[26.9778027409728,47.9063112861236],[26.9779194355513,47.9062661225247],[26.9780361301298,47.9063112861236],[26.9780361301298,47.906401613203]]]},"properties":{"cell_q":-19770,"cell_r":270724,"la50":91.69574589939256,"laeq":91.76063449769191,"lden":0.0,"mean_pleasantness":null,"measure_count":366,"first_measure_ISO_8601":"2020-12-14T12:55:30+02:00","first_measure_epoch":1607943330000,"last_measure_ISO_8601":"2020-12-14T13:01:35+02:00","last_measure_epoch":1607943695000,"leq_profile":[null,null,null,null,null,null,null,null,null,null,null,null,91.6,92.2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]}}]
+}

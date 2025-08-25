@@ -1,0 +1,36 @@
+flowchart TD
+%% Client Side (darker blue)
+    User["User":::client]
+    App["App":::client]
+    ProgressCalc["Progress Calculation Logic":::client]
+
+%% Server Side (darker red)
+    UserProgress["Firestore: user_progress":::server]
+    Firestore["Firestore: Raw Data":::server]
+    Reset["Cloud Function: Scheduled Reset":::server]
+    ProgressExists["Progress Exists?":::server]
+
+%% Flow
+    User --> App
+    App <-->|Get/Set Progress| UserProgress
+    App -->|Request Raw Data| Firestore
+    App -->|Check Progress| ProgressExists
+    ProgressExists -- No --> ProgressCalc
+    ProgressCalc -->|Save Progress| UserProgress
+    Reset -->|Daily Reset| UserProgress
+    ProgressExists -- Yes --> UserProgress
+
+%% Highlight most used flow arrows with linkStyle
+    %% Arrow indices: 0=User-->App, 1=App<-->|Get/Set Progress|UserProgress, 2=App-->|Request Raw Data|Firestore, 3=App-->|Check Progress|ProgressExists, ...
+    linkStyle 1 stroke:#28a745,stroke-width:4px;
+    linkStyle 3 stroke:#28a745,stroke-width:4px;
+    linkStyle 7 stroke:#28a745,stroke-width:4px;
+
+%% Force white text in all nodes
+    style User fill:#0056b3,stroke:#222,stroke-width:2px,color:#fff;
+    style App fill:#0056b3,stroke:#222,stroke-width:2px,color:#fff;
+    style ProgressCalc fill:#0056b3,stroke:#222,stroke-width:2px,color:#fff;
+    style UserProgress fill:#a71d2a,stroke:#222,stroke-width:2px,color:#fff;
+    style Firestore fill:#a71d2a,stroke:#222,stroke-width:2px,color:#fff;
+    style Reset fill:#a71d2a,stroke:#222,stroke-width:2px,color:#fff;
+    style ProgressExists fill:#a71d2a,stroke:#222,stroke-width:2px,color:#fff;
